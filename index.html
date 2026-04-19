@@ -1,0 +1,1811 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Students Reform Movement — Pakistan</title>
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet"/>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;600&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet"/>
+
+  <style>
+    :root {
+      --red:    #CC0000;
+      --red-dk: #990000;
+      --black:  #0A0A0A;
+      --off-white: #F5F3EE;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--black);
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    /* ── NAVBAR ── */
+    .navbar {
+      background: rgba(10,10,10,0.97);
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      padding: 1rem 0;
+      position: sticky; top: 0; z-index: 1000;
+      backdrop-filter: blur(8px);
+    }
+    .navbar-brand {
+      font-family: 'Oswald', sans-serif;
+      font-weight: 700;
+      font-size: 1.4rem;
+      letter-spacing: 0.06em;
+      color: #fff !important;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .navbar-brand img {
+      width: 32px;
+      height: 32px;
+      object-fit: contain;
+      filter: brightness(1) drop-shadow(0 0 5px rgba(204,0,0,0.55));
+      mix-blend-mode: screen;
+    }
+    .navbar-brand span { color: var(--red); }
+    .nav-link {
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.6) !important;
+      padding: 0.4rem 1rem !important;
+      transition: color 0.2s;
+    }
+    .nav-link:hover, .nav-link.active { color: var(--red) !important; }
+    .navbar-toggler { border-color: rgba(255,255,255,0.25); }
+    .navbar-toggler-icon { filter: invert(1); }
+
+    /* ── HERO ── */
+    #home {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      background: var(--black);
+      position: relative;
+      overflow: hidden;
+    }
+    #home::before {
+      content: '';
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 60% 50% at 80% 50%, rgba(204,0,0,0.07) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 60% at 20% 80%, rgba(204,0,0,0.04) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    /* Hero logo watermark */
+    .hero-logo-watermark {
+      position: absolute;
+      right: -4%;
+      top: 50%;
+      transform: translateY(-50%);
+      width: clamp(280px, 38vw, 520px);
+      opacity: 0.09;
+      pointer-events: none;
+      z-index: 1;
+      filter: drop-shadow(0 0 40px rgba(204,0,0,0.3));
+      mix-blend-mode: screen;
+    }
+    .hero-logo-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1.6rem;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(204,0,0,0.25);
+      border-radius: 3px;
+      padding: 0.4rem 1rem 0.4rem 0.5rem;
+    }
+    .hero-logo-badge img {
+      width: 32px;
+      height: 32px;
+      object-fit: contain;
+      filter: drop-shadow(0 0 8px rgba(204,0,0,0.7));
+      mix-blend-mode: screen;
+      flex-shrink: 0;
+    }
+    .hero-logo-badge span {
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--red);
+      white-space: nowrap;
+    }
+    /* Hero counter strip */
+    .hero-counters {
+      display: flex;
+      gap: 2.5rem;
+      margin-top: 3rem;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(255,255,255,0.07);
+      flex-wrap: wrap;
+    }
+    .hero-counter-item .hc-num {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.8rem;
+      color: #fff;
+      line-height: 1;
+    }
+    .hero-counter-item .hc-num span { color: var(--red); }
+    .hero-counter-item .hc-label {
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.35);
+      margin-top: 0.15rem;
+    }
+    /* grain */
+    #home::after {
+      content: '';
+      position: absolute; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+      opacity: 0.035;
+      pointer-events: none;
+    }
+    .hero-inner { position: relative; z-index: 2; padding: 7rem 0; }
+    .hero-label {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--red);
+      border: 1px solid rgba(204,0,0,0.35);
+      padding: 0.28rem 0.85rem;
+      border-radius: 2px;
+      margin-bottom: 1.8rem;
+    }
+    .hero-heading {
+      font-family: 'Oswald', sans-serif;
+      font-size: clamp(4rem, 12vw, 10rem);
+      font-weight: 700;
+      line-height: 0.95;
+      letter-spacing: -0.01em;
+      color: #fff;
+      margin-bottom: 0.6rem;
+    }
+    .hero-heading .r { color: var(--red); }
+    .hero-sub {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1rem, 2.2vw, 1.4rem);
+      font-style: italic;
+      color: rgba(255,255,255,0.5);
+      max-width: 460px;
+      margin-bottom: 2.8rem;
+      line-height: 1.65;
+    }
+    .btn-red {
+      display: inline-block;
+      background: var(--red);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      padding: 0.88rem 2.4rem;
+      border-radius: 2px;
+      text-decoration: none;
+      transition: background 0.22s, transform 0.18s, box-shadow 0.22s;
+    }
+    .btn-red:hover {
+      background: var(--red-dk);
+      color: #fff;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(204,0,0,0.38);
+    }
+    .btn-ghost {
+      display: inline-block;
+      background: transparent;
+      color: rgba(255,255,255,0.6);
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.86rem 2.2rem;
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 2px;
+      text-decoration: none;
+      transition: border-color 0.22s, color 0.22s;
+    }
+    .btn-ghost:hover { border-color: rgba(255,255,255,0.55); color: #fff; }
+    .scroll-down {
+      position: absolute;
+      bottom: 2rem; left: 50%;
+      transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center;
+      gap: 0.4rem;
+      color: rgba(255,255,255,0.2);
+      font-size: 0.62rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      z-index: 2;
+    }
+    .scroll-down::after {
+      content: '';
+      width: 1px; height: 36px;
+      background: linear-gradient(to bottom, rgba(255,255,255,0.2), transparent);
+    }
+
+    /* ── MARQUEE ── */
+    .marquee-bar {
+      background: var(--red);
+      padding: 0.85rem 0;
+      overflow: hidden;
+    }
+    .marquee-track {
+      display: flex; gap: 2.5rem;
+      animation: ticker 20s linear infinite;
+      white-space: nowrap; width: max-content;
+    }
+    .marquee-track span {
+      font-family: 'Oswald', sans-serif;
+      font-size: 0.95rem;
+      letter-spacing: 0.14em;
+      color: rgba(255,255,255,0.88);
+      flex-shrink: 0;
+    }
+    .marquee-track .dot { color: rgba(255,255,255,0.35); }
+    @keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+    /* ── SHARED SECTION STYLES ── */
+    .sec-tag {
+      display: block;
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 1.1rem;
+    }
+    .red-line { width: 44px; height: 2px; background: var(--red); margin-bottom: 1.8rem; }
+
+    /* ── MISSION / ABOUT ── */
+    #about {
+      background: var(--off-white);
+      padding: 7rem 0;
+    }
+    .about-h {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.2rem, 5vw, 3.6rem);
+      font-weight: 900;
+      color: #0a0a0a;
+      line-height: 1.15;
+      margin-bottom: 1.8rem;
+    }
+    .about-p {
+      font-size: 1.04rem;
+      line-height: 1.92;
+      color: #2e2e2e;
+      max-width: 560px;
+    }
+    .about-p .kw { color: var(--red); font-weight: 600; }
+
+    .val-list { list-style: none; padding: 0; margin-top: 2.2rem; }
+    .val-list li {
+      display: flex; align-items: flex-start; gap: 1rem;
+      padding: 0.95rem 0;
+      border-bottom: 1px solid rgba(0,0,0,0.08);
+      font-size: 0.92rem;
+      color: #333;
+    }
+    .val-list li:last-child { border-bottom: none; }
+    .val-list .vn {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.05rem;
+      color: var(--red);
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .val-list strong { color: #0a0a0a; }
+
+    .stat-blk {
+      border-left: 3px solid var(--red);
+      padding-left: 1.3rem;
+      margin-bottom: 2rem;
+    }
+    .stat-blk .n {
+      font-family: 'Oswald', sans-serif;
+      font-size: 3.4rem;
+      color: #0a0a0a;
+      line-height: 1;
+    }
+    .stat-blk .l {
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #888;
+    }
+
+    /* ── VISUAL ── */
+    #visual { background: var(--black); padding: 6rem 0; }
+
+    .crowd-wrap {
+      position: relative;
+      overflow: hidden;
+      border-radius: 3px;
+      background: #0d0d0d;
+      min-height: 340px;
+      display: flex; align-items: flex-end;
+    }
+    .crowd-wrap::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(160deg, rgba(204,0,0,0.15) 0%, rgba(0,0,0,0.6) 100%);
+      z-index: 2;
+    }
+    .crowd-wrap svg { position: relative; z-index: 1; width: 100%; }
+
+    .v-aside {
+      display: flex; flex-direction: column; justify-content: center;
+      padding-left: 2.8rem;
+    }
+    .v-aside .ghost-word {
+      font-family: 'Oswald', sans-serif;
+      font-size: clamp(4rem, 8vw, 7rem);
+      color: rgba(255,255,255,0.045);
+      line-height: 1;
+      margin-bottom: -0.8rem;
+    }
+    .v-aside h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.6rem, 3vw, 2.5rem);
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.25;
+      margin-bottom: 1.3rem;
+    }
+    .v-aside p { font-size: 0.93rem; line-height: 1.82; color: rgba(255,255,255,0.48); }
+
+    /* ── QUOTE ── */
+    #quote {
+      background: var(--red);
+      padding: 6rem 0;
+      position: relative;
+      overflow: hidden;
+    }
+    #quote::before {
+      content: '\201C';
+      position: absolute;
+      font-family: 'Playfair Display', serif;
+      font-size: 38vw;
+      color: rgba(0,0,0,0.09);
+      top: -12%; left: -2%;
+      line-height: 1;
+      pointer-events: none;
+    }
+    .quote-txt {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.25rem, 2.8vw, 2rem);
+      font-style: italic;
+      font-weight: 700;
+      line-height: 1.6;
+      color: #fff;
+      position: relative; z-index: 1;
+    }
+    .quote-attr {
+      font-size: 0.76rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.6);
+      margin-top: 1.8rem;
+      display: flex; align-items: center; gap: 1rem;
+      position: relative; z-index: 1;
+    }
+    .quote-attr::before { content: ''; width: 32px; height: 1px; background: rgba(255,255,255,0.45); }
+
+    /* ── JOIN / CTA ── */
+    #join { background: var(--black); padding: 8rem 0; }
+    .join-h {
+      font-family: 'Oswald', sans-serif;
+      font-weight: 700;
+      font-size: clamp(3.5rem, 10vw, 8rem);
+      line-height: 0.92;
+      letter-spacing: -0.02em;
+      color: #fff;
+      margin-bottom: 0.6rem;
+    }
+    .join-h .outline {
+      -webkit-text-stroke: 2px rgba(255,255,255,0.18);
+      color: transparent;
+    }
+    .join-sub {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: clamp(0.95rem, 1.8vw, 1.25rem);
+      color: rgba(255,255,255,0.4);
+      margin-bottom: 2.8rem;
+    }
+    .btn-join {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--red);
+      color: #fff;
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.3rem;
+      letter-spacing: 0.1em;
+      padding: 1.05rem 3.4rem;
+      border-radius: 2px;
+      text-decoration: none;
+      transition: background 0.22s, transform 0.18s, box-shadow 0.22s;
+    }
+    .btn-join:hover {
+      background: var(--red-dk); color: #fff;
+      transform: translateY(-3px);
+      box-shadow: 0 14px 38px rgba(204,0,0,0.42);
+    }
+    .join-note { font-size: 0.76rem; color: rgba(255,255,255,0.25); margin-top: 1.2rem; letter-spacing: 0.06em; }
+
+    .step { display: flex; gap: 1.4rem; margin-bottom: 2.2rem; align-items: flex-start; }
+    .step .sn {
+      font-family: 'Oswald', sans-serif;
+      font-size: 2.8rem;
+      color: rgba(255,255,255,0.07);
+      line-height: 1;
+      flex-shrink: 0; width: 50px;
+    }
+    .step .sb h5 { font-weight: 600; font-size: 0.93rem; color: #fff; margin-bottom: 0.3rem; }
+    .step .sb p { font-size: 0.86rem; color: rgba(255,255,255,0.42); line-height: 1.65; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #050505;
+      border-top: 1px solid rgba(255,255,255,0.05);
+      padding: 3.5rem 0 2rem;
+    }
+    .ft-brand {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.3rem; letter-spacing: 0.12em; color: #fff;
+      margin-bottom: 0.35rem;
+    }
+    .ft-brand span { color: var(--red); }
+    .ft-sub { font-size: 0.75rem; color: rgba(255,255,255,0.28); letter-spacing: 0.1em; }
+
+    .ht-wrap { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 1.1rem; }
+    .ht-wrap span {
+      font-size: 0.7rem; font-weight: 500; letter-spacing: 0.07em;
+      color: rgba(255,255,255,0.25);
+      border: 1px solid rgba(255,255,255,0.07);
+      padding: 0.22rem 0.6rem; border-radius: 100px;
+      transition: color 0.2s, border-color 0.2s; cursor: default;
+    }
+    .ht-wrap span:hover { color: var(--red); border-color: rgba(204,0,0,0.3); }
+
+    .ft-nav-label { font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.28); margin-bottom: 1rem; display: block; }
+    .ft-nav a { display: block; color: rgba(255,255,255,0.42); font-size: 0.86rem; text-decoration: none; margin-bottom: 0.5rem; transition: color 0.2s; }
+    .ft-nav a:hover { color: var(--red); }
+
+    .soc-links a {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 36px; height: 36px;
+      border: 1px solid rgba(255,255,255,0.1); border-radius: 50%;
+      color: rgba(255,255,255,0.45); font-size: 0.95rem; text-decoration: none; margin-right: 0.4rem;
+      transition: border-color 0.22s, color 0.22s, background 0.22s;
+    }
+    .soc-links a:hover { border-color: var(--red); color: var(--red); background: rgba(204,0,0,0.06); }
+    .soc-handle { margin-top: 1rem; font-size: 0.8rem; color: rgba(255,255,255,0.3); }
+
+    .ft-copy {
+      font-size: 0.7rem; color: rgba(255,255,255,0.16);
+      border-top: 1px solid rgba(255,255,255,0.04);
+      margin-top: 2.5rem; padding-top: 1.5rem;
+      text-align: center;
+    }
+
+    /* ── ANNOUNCEMENT BAR ── */
+    .announce-bar {
+      background: var(--red);
+      text-align: center;
+      padding: 0.5rem 1rem;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #fff;
+    }
+    .announce-bar a { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+
+    /* ── YOUTH STATEMENT SECTION ── */
+    #youth-statement {
+      background: var(--black);
+      padding: 7rem 0;
+      position: relative;
+      overflow: hidden;
+    }
+    #youth-statement::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 70% 60% at 50% 50%, rgba(204,0,0,0.06) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .ys-eyebrow {
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 2.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+    .ys-eyebrow::before {
+      content: '';
+      width: 32px; height: 1px;
+      background: var(--red);
+    }
+    .ys-big {
+      font-family: 'Oswald', sans-serif;
+      font-size: clamp(3rem, 8vw, 7rem);
+      line-height: 0.95;
+      color: #fff;
+      margin-bottom: 3rem;
+      position: relative;
+      z-index: 1;
+    }
+    .ys-big .outline-txt {
+      -webkit-text-stroke: 1.5px rgba(255,255,255,0.15);
+      color: transparent;
+    }
+    .ys-big .red-txt { color: var(--red); }
+    .ys-statement-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      position: relative;
+      z-index: 1;
+    }
+    .ys-line {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+      padding: 1.1rem 0;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      transition: padding-left 0.25s;
+      cursor: default;
+    }
+    .ys-line:first-child { border-top: 1px solid rgba(255,255,255,0.05); }
+    .ys-line:hover { padding-left: 0.6rem; }
+    .ys-line:hover .ys-dash { background: var(--red); width: 28px; }
+    .ys-dash {
+      width: 18px; height: 2px;
+      background: rgba(255,255,255,0.2);
+      flex-shrink: 0;
+      transition: width 0.25s, background 0.25s;
+    }
+    .ys-line-text {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1rem, 2vw, 1.3rem);
+      font-style: italic;
+      font-weight: 700;
+      color: rgba(255,255,255,0.75);
+      line-height: 1.5;
+      transition: color 0.25s;
+    }
+    .ys-line:hover .ys-line-text { color: #fff; }
+    .ys-right-col {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      height: 100%;
+    }
+    .ys-big-number {
+      font-family: 'Oswald', sans-serif;
+      font-size: clamp(6rem, 15vw, 14rem);
+      color: rgba(255,255,255,0.025);
+      line-height: 1;
+      position: absolute;
+      top: 50%; right: -2rem;
+      transform: translateY(-50%);
+      pointer-events: none;
+      white-space: nowrap;
+    }
+    .ys-stat-stack {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      gap: 1.8rem;
+    }
+    .ys-stat {
+      display: flex;
+      flex-direction: column;
+    }
+    .ys-stat .sn {
+      font-family: 'Oswald', sans-serif;
+      font-size: 3.5rem;
+      color: #fff;
+      line-height: 1;
+    }
+    .ys-stat .sn span { color: var(--red); }
+    .ys-stat .sl {
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.32);
+    }
+    .ys-stat .sd {
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.45);
+      margin-top: 0.2rem;
+      line-height: 1.5;
+    }
+
+    /* ── FUNDRAISER ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeLeft {
+      from { opacity: 0; transform: translateX(-22px); }
+      to   { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes countPulse {
+      0%, 100% { text-shadow: 0 0 0 rgba(204,0,0,0); }
+      50%       { text-shadow: 0 0 18px rgba(204,0,0,0.45); }
+    }
+    .fund-animate {
+      opacity: 0;
+      animation: fadeUp 0.65s ease forwards;
+    }
+    .fund-animate-left {
+      opacity: 0;
+      animation: fadeLeft 0.6s ease forwards;
+    }
+    /* stagger delays */
+    .fund-d1 { animation-delay: 0.08s; }
+    .fund-d2 { animation-delay: 0.18s; }
+    .fund-d3 { animation-delay: 0.28s; }
+    .fund-d4 { animation-delay: 0.38s; }
+    .fund-d5 { animation-delay: 0.48s; }
+    .fund-d6 { animation-delay: 0.58s; }
+    .fund-d7 { animation-delay: 0.68s; }
+
+    /* pay-card shimmer on hover */
+    .pay-card::after {
+      content: '';
+      position: absolute;
+      top: -50%; left: -60%;
+      width: 40%; height: 200%;
+      background: linear-gradient(105deg, transparent 40%, rgba(255,255,255,0.045) 50%, transparent 60%);
+      transition: left 0.55s ease;
+      pointer-events: none;
+    }
+    .pay-card:hover::after { left: 120%; }
+
+    /* fund-use-list li hover */
+    .fund-use-list li {
+      transition: color 0.2s, padding-left 0.2s;
+      border-radius: 3px;
+      padding: 0.28rem 0.4rem;
+    }
+    .fund-use-list li:hover { color: var(--red); padding-left: 0.6rem; }
+    .fund-use-list li:hover i { transform: scale(1.15); }
+    .fund-use-list li i { transition: transform 0.2s; }
+    #fundraise {
+      background: var(--off-white);
+      padding: 7rem 0;
+    }
+    .fund-tag { font-size: 0.65rem; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--red); margin-bottom: 1rem; display: block; }
+    .fund-heading {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4.5vw, 3.2rem);
+      font-weight: 900;
+      color: #0a0a0a;
+      line-height: 1.15;
+      margin-bottom: 1rem;
+    }
+    .fund-intro {
+      font-size: 0.97rem;
+      color: #444;
+      line-height: 1.85;
+      max-width: 520px;
+      margin-bottom: 2.5rem;
+    }
+    .fund-intro .kw { color: var(--red); font-weight: 600; }
+    .fund-use-label {
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #999;
+      margin-bottom: 1rem;
+      display: block;
+    }
+    .fund-use-list {
+      list-style: none;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      margin-bottom: 0;
+    }
+    .fund-use-list li {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.88rem;
+      color: #333;
+    }
+    .fund-use-list li i { color: var(--red); font-size: 0.9rem; flex-shrink: 0; }
+
+    /* Payment cards */
+    .pay-card {
+      background: var(--black);
+      border-radius: 6px;
+      padding: 2rem 1.8rem;
+      color: #fff;
+      position: relative;
+      overflow: hidden;
+      height: 100%;
+      border: 1px solid rgba(255,255,255,0.06);
+      transition: transform 0.22s, border-color 0.22s;
+    }
+    .pay-card:hover { transform: translateY(-4px); border-color: rgba(204,0,0,0.25); }
+    .pay-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    }
+    .pay-card.easypaisa::before { background: #00A14B; }
+    .pay-card.bank::before { background: var(--red); }
+    .pay-card .pc-icon {
+      width: 42px; height: 42px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem;
+      margin-bottom: 1.2rem;
+    }
+    .pay-card.easypaisa .pc-icon { background: rgba(0,161,75,0.15); color: #00A14B; }
+    .pay-card.bank .pc-icon { background: rgba(204,0,0,0.12); color: var(--red); }
+    .pay-card h5 {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.3rem;
+      letter-spacing: 0.06em;
+      color: #fff;
+      margin-bottom: 1.2rem;
+    }
+    .pay-detail {
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+    .pay-row {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+    .pay-row .pr-label {
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.3);
+    }
+    .pay-row .pr-val {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      color: #fff;
+      letter-spacing: 0.02em;
+    }
+    .pay-note {
+      margin-top: 1.4rem;
+      font-size: 0.76rem;
+      color: rgba(255,255,255,0.28);
+      line-height: 1.6;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      padding-top: 1rem;
+    }
+    .fund-promise {
+      background: var(--black);
+      border-radius: 6px;
+      padding: 1.8rem;
+      margin-top: 1.5rem;
+      border-left: 3px solid var(--red);
+    }
+    .fund-promise p {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 0.95rem;
+      color: rgba(255,255,255,0.7);
+      line-height: 1.65;
+      margin: 0;
+    }
+    .fund-promise .fp-attr {
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-top: 0.7rem;
+    }
+    #what {
+      background: var(--off-white);
+      padding: 7rem 0;
+    }
+    .what-heading {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4.5vw, 3.4rem);
+      font-weight: 900;
+      color: #0a0a0a;
+      line-height: 1.15;
+      margin-bottom: 1rem;
+    }
+    .what-intro { font-size: 0.95rem; color: #555; line-height: 1.8; max-width: 480px; margin-bottom: 3rem; }
+    .action-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: #fff;
+      border: 1px solid rgba(0,0,0,0.1);
+      border-radius: 100px;
+      padding: 0.55rem 1.2rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #111;
+      margin: 0.3rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      transition: background 0.2s, color 0.2s, border-color 0.2s;
+    }
+    .action-pill i { color: var(--red); font-size: 1rem; }
+    .action-pill:hover { background: var(--red); color: #fff; border-color: var(--red); }
+    .action-pill:hover i { color: #fff; }
+    .big-action-block {
+      background: var(--black);
+      border-radius: 4px;
+      padding: 2.5rem 2rem;
+      color: #fff;
+      position: relative;
+      overflow: hidden;
+    }
+    .big-action-block::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(204,0,0,0.15), transparent 60%);
+      pointer-events: none;
+    }
+    .big-action-block h4 {
+      font-family: 'Oswald', sans-serif;
+      font-size: 2.2rem;
+      letter-spacing: 0.05em;
+      color: #fff;
+      margin-bottom: 0.8rem;
+    }
+    .big-action-block p { font-size: 0.88rem; color: rgba(255,255,255,0.5); line-height: 1.75; margin-bottom: 1.5rem; }
+
+    /* ── IMPACT TIMELINE ── */
+    #impact {
+      background: var(--black);
+      padding: 7rem 0;
+      border-top: 1px solid rgba(255,255,255,0.04);
+    }
+    .impact-heading {
+      font-family: 'Oswald', sans-serif;
+      font-weight: 700;
+      font-size: clamp(2.5rem, 5vw, 4.5rem);
+      letter-spacing: -0.01em;
+      color: #fff;
+      margin-bottom: 0.4rem;
+    }
+    .impact-heading span { color: var(--red); }
+    .impact-sub { font-size: 0.88rem; color: rgba(255,255,255,0.35); margin-bottom: 3.5rem; }
+    .timeline {
+      position: relative;
+      padding-left: 2rem;
+    }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 8px; bottom: 8px;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--red), rgba(204,0,0,0.1));
+    }
+    .tl-item {
+      position: relative;
+      padding: 0 0 2.8rem 2rem;
+    }
+    .tl-item:last-child { padding-bottom: 0; }
+    .tl-item::before {
+      content: '';
+      position: absolute;
+      left: -5px; top: 6px;
+      width: 12px; height: 12px;
+      background: var(--red);
+      border-radius: 50%;
+      box-shadow: 0 0 0 3px rgba(204,0,0,0.2);
+    }
+    .tl-item .tl-date {
+      font-family: 'Oswald', sans-serif;
+      font-size: 0.78rem;
+      letter-spacing: 0.16em;
+      color: var(--red);
+      margin-bottom: 0.3rem;
+    }
+    .tl-item h5 {
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 600;
+      font-size: 1rem;
+      color: #fff;
+      margin-bottom: 0.4rem;
+    }
+    .tl-item p { font-size: 0.86rem; color: rgba(255,255,255,0.42); line-height: 1.7; }
+
+    /* Big quote pull */
+    .pull-quote-block {
+      border-left: 4px solid var(--red);
+      padding: 2rem 2rem 2rem 2.5rem;
+      background: rgba(204,0,0,0.04);
+      border-radius: 0 4px 4px 0;
+    }
+    .pull-quote-block p {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.1rem, 2.2vw, 1.5rem);
+      font-style: italic;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.6;
+      margin-bottom: 1rem;
+    }
+    .pull-quote-block .attr {
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--red);
+    }
+    #why {
+      background: var(--black);
+      padding: 7rem 0;
+      border-top: 1px solid rgba(255,255,255,0.04);
+    }
+    .why-heading {
+      font-family: 'Oswald', sans-serif;
+      font-weight: 700;
+      font-size: clamp(2.8rem, 6vw, 5rem);
+      color: #fff;
+      line-height: 1;
+      letter-spacing: -0.01em;
+      margin-bottom: 0.5rem;
+    }
+    .why-heading span { color: var(--red); }
+    .why-intro {
+      font-size: 1rem;
+      color: rgba(255,255,255,0.42);
+      line-height: 1.8;
+      max-width: 480px;
+      margin-bottom: 3.5rem;
+    }
+    .fight-card {
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 4px;
+      padding: 2rem 1.8rem;
+      background: rgba(255,255,255,0.02);
+      transition: border-color 0.25s, background 0.25s, transform 0.22s;
+      height: 100%;
+    }
+    .fight-card:hover {
+      border-color: rgba(204,0,0,0.35);
+      background: rgba(204,0,0,0.04);
+      transform: translateY(-4px);
+    }
+    .fight-icon {
+      font-size: 1.6rem;
+      color: var(--red);
+      margin-bottom: 1.1rem;
+    }
+    .fight-card h5 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 0.7rem;
+    }
+    .fight-card p {
+      font-size: 0.88rem;
+      line-height: 1.75;
+      color: rgba(255,255,255,0.42);
+    }
+
+    /* ── QUOTES WALL ── */
+    #quotes-wall {
+      background: #0d0d0d;
+      padding: 7rem 0;
+      border-top: 1px solid rgba(255,255,255,0.04);
+    }
+    .qw-heading {
+      font-family: 'Oswald', sans-serif;
+      font-weight: 700;
+      font-size: clamp(2.5rem, 5vw, 4.5rem);
+      letter-spacing: -0.01em;
+      color: #fff;
+      margin-bottom: 0.4rem;
+    }
+    .qw-heading span { color: var(--red); }
+    .qw-sub {
+      font-size: 0.88rem;
+      color: rgba(255,255,255,0.35);
+      margin-bottom: 3.5rem;
+      letter-spacing: 0.05em;
+    }
+    .q-card {
+      border-left: 3px solid var(--red);
+      padding: 1.8rem 1.6rem;
+      background: rgba(255,255,255,0.025);
+      border-radius: 0 4px 4px 0;
+      height: 100%;
+      transition: background 0.22s, transform 0.2s;
+    }
+    .q-card:hover {
+      background: rgba(204,0,0,0.05);
+      transform: translateX(4px);
+    }
+    .q-card .q-text {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      font-style: italic;
+      font-weight: 700;
+      line-height: 1.7;
+      color: rgba(255,255,255,0.88);
+      margin-bottom: 1.2rem;
+    }
+    .q-card .q-author {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--red);
+    }
+    .q-card .q-role {
+      font-size: 0.68rem;
+      color: rgba(255,255,255,0.28);
+      letter-spacing: 0.08em;
+      margin-top: 0.2rem;
+    }
+
+    /* ── MANIFESTO BAND ── */
+    #manifesto {
+      background: var(--off-white);
+      padding: 5.5rem 0;
+    }
+    .mf-label { font-size: 0.65rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--red); font-weight: 600; margin-bottom: 1.2rem; display: block; }
+    .mf-heading {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      font-weight: 900;
+      color: #0a0a0a;
+      line-height: 1.2;
+      margin-bottom: 1.6rem;
+    }
+    .mf-text {
+      font-size: 0.98rem;
+      line-height: 1.95;
+      color: #333;
+    }
+    .mf-text .kw { color: var(--red); font-weight: 600; }
+    .mf-pull {
+      font-family: 'Oswald', sans-serif;
+      font-size: clamp(3rem, 6vw, 5.5rem);
+      line-height: 1;
+      color: rgba(0,0,0,0.06);
+      text-align: right;
+    }
+    .mf-pull span { color: rgba(204,0,0,0.12); }
+
+    /* Manifesto numbered lines */
+    .mf-lines { display: flex; flex-direction: column; gap: 0; }
+    .mf-line-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      padding: 1rem 0;
+      border-bottom: 1px solid rgba(0,0,0,0.1);
+    }
+    .mf-line-item:first-child { border-top: 1px solid rgba(0,0,0,0.1); }
+    .mfl-num {
+      font-family: 'Oswald', sans-serif;
+      font-size: 0.9rem;
+      color: var(--red);
+      letter-spacing: 0.08em;
+      flex-shrink: 0;
+      min-width: 28px;
+      padding-top: 1px;
+    }
+    .mfl-text {
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: #1a1a1a;
+      line-height: 1.6;
+    }
+
+    @media (max-width: 991px) {
+      .v-aside { padding-left: 0; margin-top: 2rem; }
+      .mf-pull { text-align: left; margin-top: 1.5rem; }
+    }
+    @media (max-width: 767px) {
+      .btn-ghost { margin-left: 0; margin-top: 0.7rem; display: block; text-align: center; }
+      #quote::before { font-size: 60vw; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ════════ ANNOUNCEMENT BAR ════════ -->
+<div class="announce-bar">
+  🔴 &nbsp;We are growing — Join SRM Karachi today &nbsp;·&nbsp; <a href="https://www.instagram.com/studentsreformmovement/" target="_blank">Follow us on Instagram →</a>
+</div>
+
+<!-- ════════ NAVBAR ════════ -->
+<nav class="navbar navbar-expand-lg">
+  <div class="container">
+    <a class="navbar-brand" href="#home">
+      <img src="logo.png" alt="SRM Logo"/>
+      SRM<span>.</span>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="nav">
+      <ul class="navbar-nav gap-1">
+        <li class="nav-item"><a class="nav-link active" href="#home">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#about">Mission</a></li>
+        <li class="nav-item"><a class="nav-link" href="#why">Why We Fight</a></li>
+        <li class="nav-item"><a class="nav-link" href="#fundraise">Donate</a></li>
+        <li class="nav-item"><a class="nav-link" href="#quotes-wall">Quotes</a></li>
+        <li class="nav-item"><a class="nav-link" href="#join" style="color:var(--red) !important;font-weight:600;">Join Us</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- ════════ HERO ════════ -->
+<section id="home">
+  <!-- Large watermark logo -->
+  <img class="hero-logo-watermark" src="logo.png" alt=""/>
+  <div class="container hero-inner">
+    <div class="row align-items-center">
+      <div class="col-lg-8">
+        <!-- Logo + Label on ONE line -->
+        <div class="hero-logo-badge">
+          <img src="logo.png" alt="SRM Logo"/>
+          <span>Pakistan · Students Reform Movement</span>
+        </div>
+
+        <h1 class="hero-heading">
+          OUR<br>MIS<span class="r">SI</span>ON
+        </h1>
+        <p class="hero-sub">
+          Uniting students and youth across Pakistan to create real, lasting impact — one voice, one movement.
+        </p>
+        <div class="d-flex flex-wrap gap-3">
+          <a href="#join" class="btn-red">Join the Movement</a>
+          <a href="https://www.instagram.com/studentsreformmovement/" target="_blank" class="btn-ghost"><i class="bi bi-instagram" style="margin-right:0.4rem;"></i>Instagram</a>
+          <a href="https://l.instagram.com/?u=https%3A%2F%2Fchat.whatsapp.com%2FHLEmEUo7WNYK50p7D0lCCD%3Futm_source%3Digios%26utm_campaign%3Dwa_communities_url_xma%26source_surface%3D25%26utm_medium%3Dsocial%26utm_content%3Dlink_in_bio%26fbclid%3DPAZXh0bgNhZW0CMTEAc3J0YwZhcHBfaWQMMjU2MjgxMDQwNTU4AAGn81-x4OekFuUF6ZRsn7soOopcylWt4iFRIqDEB9qaQb0GRrFCctUrT1FtRyQ_aem_co27WQZ20c7EH2QMCdPyvg&e=AT4a-b3tCg3mnexwMwGQSBlrdb3_RMwoFL-EHpcww5wkETc20cu-TlGmgPxB3fcRbrmN4qFv2tR8njiT5qx4oHLdQlDuM9cJR9rO5xcfXA" target="_blank" class="btn-ghost" style="border-color:rgba(18,140,126,0.4);color:rgba(18,140,126,0.9);"><i class="bi bi-whatsapp" style="margin-right:0.4rem;"></i>WhatsApp</a>
+        </div>
+
+        <!-- Mini counters -->
+        <div class="hero-counters">
+          <div class="hero-counter-item">
+            <div class="hc-num">100<span>+</span></div>
+            <div class="hc-label">Members</div>
+          </div>
+          <div class="hero-counter-item">
+            <div class="hc-num">1</div>
+            <div class="hc-label">City · Karachi</div>
+          </div>
+          <div class="hero-counter-item">
+            <div class="hc-num">2026</div>
+            <div class="hc-label">Est.</div>
+          </div>
+          <div class="hero-counter-item">
+            <div class="hc-num">∞</div>
+            <div class="hc-label">Reasons to Fight</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-down">Scroll</div>
+</section>
+
+<!-- ════════ MARQUEE ════════ -->
+<div class="marquee-bar">
+  <div class="marquee-track">
+    <span>Students Reform Movement</span><span class="dot">✦</span>
+    <span>Rise Up Pakistan</span><span class="dot">✦</span>
+    <span>Challenge the System</span><span class="dot">✦</span>
+    <span>Youth Power</span><span class="dot">✦</span>
+    <span>Unite for Change</span><span class="dot">✦</span>
+    <span>Accountability Now</span><span class="dot">✦</span>
+    <span>Students Reform Movement</span><span class="dot">✦</span>
+    <span>Rise Up Pakistan</span><span class="dot">✦</span>
+    <span>Challenge the System</span><span class="dot">✦</span>
+    <span>Youth Power</span><span class="dot">✦</span>
+    <span>Unite for Change</span><span class="dot">✦</span>
+    <span>Accountability Now</span><span class="dot">✦</span>
+  </div>
+</div>
+
+<!-- ════════ ABOUT / MISSION ════════ -->
+<section id="about">
+  <div class="container">
+    <div class="row gy-5 align-items-start">
+
+      <!-- Left text -->
+      <div class="col-lg-7">
+        <span class="sec-tag">Who We Are</span>
+        <h2 class="about-h">Built by students.<br>Driven by purpose.</h2>
+        <div class="red-line"></div>
+        <p class="about-p">
+          Our mission is to <span class="kw">unite students and youth</span> to take action, create real impact,
+          and bring lasting change to Pakistan. We believe that the power to
+          <span class="kw">challenge the system</span> lies with those who have the most to lose — the young generation.
+          We <span class="kw">organise, mobilise,</span> and <span class="kw">demand accountability</span> from those
+          who hold power, because silence is not an option and waiting is not a strategy.
+          This is not just a movement — it is a responsibility.
+        </p>
+
+        <ul class="val-list">
+          <li>
+            <span class="vn">01</span>
+            <span><strong>Accountability</strong> — We hold institutions and leaders responsible for their actions and decisions.</span>
+          </li>
+          <li>
+            <span class="vn">02</span>
+            <span><strong>Solidarity</strong> — We stand united across every province, campus, and community.</span>
+          </li>
+          <li>
+            <span class="vn">03</span>
+            <span><strong>Reform</strong> — We push for systemic change in education, governance, and fundamental rights.</span>
+          </li>
+          <li>
+            <span class="vn">04</span>
+            <span><strong>Courage</strong> — We speak when it is uncomfortable. We act when others hesitate.</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Right stats -->
+      <div class="col-lg-4 offset-lg-1 pt-lg-5">
+        <div class="stat-blk">
+          <div class="n">1</div>
+          <div class="l">City: Karachi</div>
+        </div>
+        <div class="stat-blk">
+          <div class="n">100+</div>
+          <div class="l">Youth Members</div>
+        </div>
+        <div class="stat-blk">
+          <div class="n">2026</div>
+          <div class="l">Movement Founded</div>
+        </div>
+        <div class="stat-blk">
+          <div class="n">∞</div>
+          <div class="l">Reasons to Fight</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ════════ WHY WE FIGHT ════════ -->
+<section id="why">
+  <div class="container">
+    <div class="row mb-2">
+      <div class="col-lg-7">
+        <span class="sec-tag">The Root Cause</span>
+        <h2 class="why-heading">WHY WE <span>FIGHT</span></h2>
+        <p class="why-intro">
+          WHY WE FIGHT? Because Pakistan deserves better — and we are the ones who will make it happen.
+        </p>
+      </div>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-4">
+        <div class="fight-card">
+          <div class="fight-icon"><i class="bi bi-book-half"></i></div>
+          <h5>A Broken Education System</h5>
+          <p>Millions of Pakistani youth are denied quality education. Outdated syllabi, underfunded schools, and corrupt institutions steal futures before they begin.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="fight-card">
+          <div class="fight-icon"><i class="bi bi-currency-exchange"></i></div>
+          <h5>Corruption is Destroying Pakistan</h5>
+          <p>Billions of rupees meant for education, health, and jobs are being stolen every year by corrupt elites and politicians. We fight because this theft must stop.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="fight-card">
+          <div class="fight-icon"><i class="bi bi-people-fill"></i></div>
+          <h5>Youth Are Ignored</h5>
+          <p>60% of Pakistan is under 30 — yet our voices are silenced in every decision that shapes our future. We are changing that. Now.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="fight-card">
+          <div class="fight-icon"><i class="bi bi-heart-fill"></i></div>
+          <h5>We Fight for Those Who Can't</h5>
+          <p>Millions of Pakistanis feel powerless and afraid to speak up. We fight not just for ourselves, but for every citizen who has lost hope.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="fight-card">
+          <div class="fight-icon"><i class="bi bi-megaphone-fill"></i></div>
+          <h5>Silenced Voices</h5>
+          <p>Student unions banned. Campus activists threatened. Free speech crushed. We believe every Pakistani student has the right to speak without fear.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="fight-card">
+          <div class="fight-icon"><i class="bi bi-tools"></i></div>
+          <h5>We Choose to Fix Pakistan from the Inside</h5>
+          <p>We are not running away. We are staying here to repair what's broken from A–Z and rebuild our country from within, through unity and collective action.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ QUOTE ════════ -->
+<section id="quote">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-8 text-center">
+        <p class="quote-txt">
+          "You will have to make up for the smallness of your size by your courage
+          and determination. Work, work and work, and we are sure to succeed."
+        </p>
+        <div class="quote-attr justify-content-center">
+          Muhammad Ali Jinnah
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ FUNDRAISER ════════ -->
+<section id="fundraise">
+  <div class="container">
+    <div class="row align-items-start gy-5">
+
+      <!-- Left: Why donate -->
+      <div class="col-lg-5">
+        <span class="fund-tag fund-animate fund-d1">Support the Movement</span>
+        <h2 class="fund-heading fund-animate fund-d2">Can't Join Us?<br>Help Us Fight.</h2>
+        <div style="width:44px;height:2px;background:var(--red);margin-bottom:1.8rem;" class="fund-animate fund-d2"></div>
+        <p class="fund-intro fund-animate fund-d3">
+          Not everyone can march, organise, or attend. But <span class="kw">every rupee you send</span> keeps this movement alive. Your funds go directly into making change happen — no middleman, no bureaucracy, <span class="kw">full transparency.</span>
+        </p>
+
+        <span class="fund-use-label fund-animate fund-d3">Your money goes towards</span>
+        <ul class="fund-use-list fund-animate fund-d4">
+          <li><i class="bi bi-check-circle-fill"></i> Printing banners, posters &amp; awareness material</li>
+          <li><i class="bi bi-check-circle-fill"></i> Organising campus events &amp; public demonstrations</li>
+          <li><i class="bi bi-check-circle-fill"></i> Organising beach cleanups &amp; community drives</li>
+          <li><i class="bi bi-check-circle-fill"></i> Running food drives for those in need</li>
+          <li><i class="bi bi-check-circle-fill"></i> Traveling to reach more cities &amp; campuses</li>
+          <li><i class="bi bi-check-circle-fill"></i> Supporting students who face retaliation</li>
+          <li><i class="bi bi-check-circle-fill"></i> Building this movement bigger — step by step</li>
+        </ul>
+
+        <div class="fund-promise fund-animate fund-d5 mt-4">
+          <p>"Every rupee donated is a vote for a better Pakistan. We will use it with honesty, accountability, and purpose — the same values we demand from others."</p>
+          <div class="fp-attr">— Students Reform Movement</div>
+        </div>
+      </div>
+
+      <!-- Right: Payment details -->
+      <div class="col-lg-6 offset-lg-1">
+        <div class="row g-4">
+
+          <!-- Easypaisa Card -->
+          <div class="col-12 fund-animate fund-d4">
+            <div class="pay-card easypaisa">
+              <div class="pc-icon"><i class="bi bi-phone-fill"></i></div>
+              <h5>Easypaisa / JazzCash</h5>
+              <div class="pay-detail">
+                <div class="pay-row">
+                  <span class="pr-label">Account Number</span>
+                  <span class="pr-val">03XX-XXXXXXX</span>
+                </div>
+                <div class="pay-row">
+                  <span class="pr-label">Account Name</span>
+                  <span class="pr-val">Students Reform Movement</span>
+                </div>
+                <div class="pay-row">
+                  <span class="pr-label">How to Send</span>
+                  <span class="pr-val" style="font-size:0.88rem;font-weight:400;color:rgba(255,255,255,0.55);">Open Easypaisa/JazzCash → Send Money → Enter number above</span>
+                </div>
+              </div>
+              <div class="pay-note">
+                💚 Easypaisa aur JazzCash dono accepted hain. Koi bhi amount — chota ya bara — qeemat rakhta hai.
+              </div>
+            </div>
+          </div>
+
+          <!-- Bank Card -->
+          <div class="col-12 fund-animate fund-d5">
+            <div class="pay-card bank">
+              <div class="pc-icon"><i class="bi bi-bank2"></i></div>
+              <h5>Bank Transfer</h5>
+              <div class="pay-detail">
+                <div class="pay-row">
+                  <span class="pr-label">Bank Name</span>
+                  <span class="pr-val">——————</span>
+                </div>
+                <div class="pay-row">
+                  <span class="pr-label">Account Title</span>
+                  <span class="pr-val">Students Reform Movement</span>
+                </div>
+                <div class="pay-row">
+                  <span class="pr-label">IBAN / Account No.</span>
+                  <span class="pr-val">PK—— XXXX XXXX XXXX XXXX</span>
+                </div>
+                <div class="pay-row">
+                  <span class="pr-label">Branch Code</span>
+                  <span class="pr-val">——————</span>
+                </div>
+              </div>
+              <div class="pay-note">
+                🔴 After sending, DM us on Instagram with your name &amp; amount so we can acknowledge your contribution.
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Contact after donation -->
+        <div class="fund-animate fund-d6" style="margin-top:1.5rem;padding:1.2rem 1.5rem;background:rgba(0,0,0,0.04);border-radius:4px;border:1px solid rgba(0,0,0,0.08);">
+          <p style="font-size:0.85rem;color:#555;margin:0;line-height:1.7;">
+            <i class="bi bi-instagram" style="color:var(--red);margin-right:0.4rem;"></i>
+            After donating, send us a screenshot on Instagram
+            <a href="https://www.instagram.com/studentsreformmovement/" target="_blank" style="color:var(--red);font-weight:600;text-decoration:none;">@studentsreformmovement</a>
+            — we give a shoutout to every supporter. 🙌
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ════════ QUOTES WALL ════════ -->
+<section id="quotes-wall">
+  <div class="container">
+    <div class="row">
+      <div class="col-12">
+        <span class="sec-tag">Words That Move Us</span>
+        <h2 class="qw-heading">VOICES OF <span>CHANGE</span></h2>
+        <p class="qw-sub">Words that have fuelled revolutions — and fuel ours.</p>
+      </div>
+    </div>
+    <div class="row g-4">
+      <!-- Quote 1 -->
+      <div class="col-md-6 col-lg-4">
+        <div class="q-card">
+          <p class="q-text">"With faith, discipline and selfless devotion to duty, there is nothing worthwhile that you cannot achieve."</p>
+          <div class="q-author">Muhammad Ali Jinnah</div>
+          <div class="q-role">Founder of Pakistan</div>
+        </div>
+      </div>
+      <!-- Quote 2 -->
+      <div class="col-md-6 col-lg-4">
+        <div class="q-card">
+          <p class="q-text">"Education is the most powerful weapon which you can use to change the world."</p>
+          <div class="q-author">Nelson Mandela</div>
+          <div class="q-role">Activist &amp; Statesman</div>
+        </div>
+      </div>
+      <!-- Quote 3 -->
+      <div class="col-md-6 col-lg-4">
+        <div class="q-card">
+          <p class="q-text">"One child, one teacher, one book, one pen can change the world."</p>
+          <div class="q-author">Malala Yousafzai</div>
+          <div class="q-role">Nobel Laureate · Pakistan</div>
+        </div>
+      </div>
+      <!-- Quote 4 -->
+      <div class="col-md-6 col-lg-4">
+        <div class="q-card">
+          <p class="q-text">"I would rather die standing than live on my knees."</p>
+          <div class="q-author">Emiliano Zapata</div>
+          <div class="q-role">Revolutionary Leader</div>
+        </div>
+      </div>
+      <!-- Quote 5 -->
+      <div class="col-md-6 col-lg-4">
+        <div class="q-card">
+          <p class="q-text">"Injustice anywhere is a threat to justice everywhere. We are caught in an inescapable network of mutuality."</p>
+          <div class="q-author">Martin Luther King Jr.</div>
+          <div class="q-role">Civil Rights Leader</div>
+        </div>
+      </div>
+      <!-- Quote 6 -->
+      <div class="col-md-6 col-lg-4">
+        <div class="q-card">
+          <p class="q-text">"Do not go where the path may lead — go instead where there is no path and leave a trail."</p>
+          <div class="q-author">Ralph Waldo Emerson</div>
+          <div class="q-role">Philosopher &amp; Writer</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ MANIFESTO BAND ════════ -->
+<section id="manifesto">
+  <div class="container">
+    <div class="row align-items-start gy-5">
+      <div class="col-lg-6">
+        <span class="mf-label">Our Manifesto</span>
+        <h3 class="mf-heading">We are not a generation<br>that will be quiet.</h3>
+        <div style="width:44px;height:2px;background:var(--red);margin-bottom:1.8rem;"></div>
+        <p class="mf-text">
+          We were told to study, get a job, and stay silent. We were told the system works — just be patient.
+          We were told our time would come. <span class="kw">We stopped waiting.</span><br><br>
+          The Students Reform Movement is a declaration: that <span class="kw">youth are not the future</span> —
+          we are the <span class="kw">present</span>. That every campus, every city, every classroom
+          in Pakistan is a battleground for a better tomorrow. We do not beg for change.
+          We <span class="kw">organise it. We demand it. We become it.</span>
+        </p>
+      </div>
+      <div class="col-lg-5 offset-lg-1">
+        <!-- Manifesto lines -->
+        <div class="mf-lines">
+          <div class="mf-line-item">
+            <span class="mfl-num">I.</span>
+            <span class="mfl-text">We will not be silenced by those who profit from our silence.</span>
+          </div>
+          <div class="mf-line-item">
+            <span class="mfl-num">II.</span>
+            <span class="mfl-text">We hold every leader, every institution, every system accountable.</span>
+          </div>
+          <div class="mf-line-item">
+            <span class="mfl-num">III.</span>
+            <span class="mfl-text">We stay. We fight. We rebuild Pakistan — from the inside.</span>
+          </div>
+          <div class="mf-line-item">
+            <span class="mfl-num">IV.</span>
+            <span class="mfl-text">We are not waiting for permission to demand our rights.</span>
+          </div>
+          <div class="mf-line-item">
+            <span class="mfl-num">V.</span>
+            <span class="mfl-text">We are the generation that chooses to stand — not kneel.</span>
+          </div>
+        </div>
+        <div class="mf-pull" style="margin-top:2rem;">
+          WE<br>DON'T<br><span>WAIT.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ JOIN / CTA ════════ -->
+<section id="join">
+  <div class="container">
+    <div class="row align-items-center gy-5">
+
+      <!-- Left -->
+      <div class="col-lg-6">
+        <span class="sec-tag">Take Action</span>
+        <h2 class="join-h">
+          MAKE<br><span class="outline">IT</span><br>HAPPEN.
+        </h2>
+        <p class="join-sub">We don't wait for change — we make it happen.</p>
+        <a href="https://www.instagram.com/studentsreformmovement/" target="_blank" class="btn-join">
+          <i class="bi bi-instagram" style="font-size:1.1rem;vertical-align:-2px;margin-right:0.4rem;"></i>DM on Instagram
+        </a>
+        <a href="https://l.instagram.com/?u=https%3A%2F%2Fchat.whatsapp.com%2FHLEmEUo7WNYK50p7D0lCCD%3Futm_source%3Digios%26utm_campaign%3Dwa_communities_url_xma%26source_surface%3D25%26utm_medium%3Dsocial%26utm_content%3Dlink_in_bio%26fbclid%3DPAZXh0bgNhZW0CMTEAc3J0YwZhcHBfaWQMMjU2MjgxMDQwNTU4AAGn81-x4OekFuUF6ZRsn7soOopcylWt4iFRIqDEB9qaQb0GRrFCctUrT1FtRyQ_aem_co27WQZ20c7EH2QMCdPyvg&e=AT4a-b3tCg3mnexwMwGQSBlrdb3_RMwoFL-EHpcww5wkETc20cu-TlGmgPxB3fcRbrmN4qFv2tR8njiT5qx4oHLdQlDuM9cJR9rO5xcfXA" target="_blank" class="btn-join" style="background:#128C7E;margin-top:0.8rem;">
+          <i class="bi bi-whatsapp" style="font-size:1.1rem;vertical-align:-2px;margin-right:0.4rem;"></i>Join WhatsApp Group
+        </a>
+        <p class="join-note">Instagram · WhatsApp Community · Open to all students</p>
+      </div>
+
+      <!-- Right: Steps -->
+      <div class="col-lg-5 offset-lg-1">
+        <div class="step">
+          <div class="sn">01</div>
+          <div class="sb">
+            <h5>Find Us on Instagram or WhatsApp</h5>
+            <p>Follow <strong>@studentsreformmovement</strong> on Instagram and DM us — or join our WhatsApp community directly via the link in bio.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="sn">02</div>
+          <div class="sb">
+            <h5>Get Connected</h5>
+            <p>We'll add you to your local chapter and the broader SRM network across Pakistan.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="sn">03</div>
+          <div class="sb">
+            <h5>Show Up. Speak Up.</h5>
+            <p>Attend events, lead campaigns, and become a real voice for change on your campus and beyond.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ════════ WHAT WE DO ════════ -->
+<section id="what">
+  <div class="container">
+    <div class="row align-items-start gy-5">
+      <div class="col-lg-6">
+        <span class="sec-tag" style="color:var(--red);">Our Actions</span>
+        <h2 class="what-heading">What We<br>Actually Do</h2>
+        <p class="what-intro">
+          We don't just talk — we organise, mobilise, and take action. Here's how SRM operates on the ground in Karachi and beyond.
+        </p>
+        <div>
+          <a class="action-pill"><i class="bi bi-people"></i> Campus Outreach</a>
+          <a class="action-pill"><i class="bi bi-megaphone"></i> Public Demonstrations</a>
+          <a class="action-pill"><i class="bi bi-chat-square-text"></i> Awareness Campaigns</a>
+          <a class="action-pill"><i class="bi bi-camera-video"></i> Social Media Pressure</a>
+          <a class="action-pill"><i class="bi bi-pen"></i> Petition Drives</a>
+          <a class="action-pill"><i class="bi bi-journal-text"></i> Policy Research</a>
+          <a class="action-pill"><i class="bi bi-broadcast"></i> Community Dialogues</a>
+          <a class="action-pill"><i class="bi bi-shield-check"></i> Student Rights Defence</a>
+        </div>
+      </div>
+      <div class="col-lg-5 offset-lg-1">
+        <div class="big-action-block mb-4">
+          <h4>Our Core Promise</h4>
+          <p>Every student who joins SRM becomes part of something real. No empty slogans. No hollow promises. We work, we organise, and we hold each other accountable — just like we hold the system accountable.</p>
+          <a href="#join" class="btn-red" style="font-size:0.78rem;">Join Now</a>
+        </div>
+        <div class="big-action-block">
+          <h4>Open to Everyone</h4>
+          <p>Whether you're in school, college, or university — whether you're in Karachi or anywhere in Pakistan — if you believe in change, there is a place for you in this movement.</p>
+          <a href="#join" class="btn-red" style="font-size:0.78rem;">Get Involved</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ IMPACT TIMELINE ════════ -->
+<section id="impact">
+  <div class="container">
+    <div class="row gy-5">
+      <div class="col-lg-6">
+        <span class="sec-tag">Our Journey</span>
+        <h2 class="impact-heading">HOW WE <span>STARTED</span></h2>
+        <p class="impact-sub">From an idea to a movement — this is our story so far.</p>
+
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-date">Early 2026</div>
+            <h5>The Idea is Born</h5>
+            <p>A small group of students in Karachi grew tired of watching Pakistan's future being stolen. They decided: enough talking. Time to act.</p>
+          </div>
+          <div class="tl-item">
+            <div class="tl-date">2026 — Formation</div>
+            <h5>SRM is Founded</h5>
+            <p>Students Reform Movement officially forms. Mission defined: unite youth, demand accountability, rebuild Pakistan from within.</p>
+          </div>
+          <div class="tl-item">
+            <div class="tl-date">2026 — Growth</div>
+            <h5>100+ Members Join</h5>
+            <p>Word spreads across campuses in Karachi. Students from different backgrounds and schools unite under one flag — one purpose.</p>
+          </div>
+          <div class="tl-item">
+            <div class="tl-date">Now</div>
+            <h5>We Are Expanding</h5>
+            <p>SRM is actively growing. The movement is open. The door is open. We are looking for the next generation of voices ready to stand up.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-5 offset-lg-1 d-flex flex-column justify-content-center gap-4">
+        <div class="pull-quote-block">
+          <p>"A nation's strength ultimately consists in what it can do on its own, and not in what it can borrow from others."</p>
+          <div class="attr">— Jawaharlal Nehru · On self-reliance</div>
+        </div>
+        <div class="pull-quote-block">
+          <p>"The youth of today are the leaders of tomorrow. Their voices are not noise — they are the future speaking."</p>
+          <div class="attr">— SRM · Students Reform Movement</div>
+        </div>
+        <div class="pull-quote-block">
+          <p>"First they ignore you, then they laugh at you, then they fight you, then you win."</p>
+          <div class="attr">— Mahatma Gandhi</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ FOOTER ════════ -->
+<footer>
+  <div class="container">
+    <div class="row gy-4">
+
+      <div class="col-lg-5">
+        <div class="ft-brand" style="display:flex;align-items:center;gap:0.5rem;">
+          <img src="logo.png" alt="SRM" style="width:26px;height:26px;object-fit:contain;filter:drop-shadow(0 0 5px rgba(204,0,0,0.5));mix-blend-mode:screen;"/>
+          Students Reform Movement<span>.</span>
+        </div>
+        <div class="ft-sub">Pakistan · Youth · Change · Est. 2026</div>
+        <div class="ht-wrap">
+          <span>#Pakistan</span>
+          <span>#Change</span>
+          <span>#YouthPower</span>
+          <span>#StudentsReform</span>
+          <span>#Accountability</span>
+        </div>
+      </div>
+
+      <div class="col-lg-3 offset-lg-1">
+        <span class="ft-nav-label">Navigate</span>
+        <nav class="ft-nav">
+          <a href="#home">Home</a>
+          <a href="#about">Our Mission</a>
+          <a href="#why">Why We Fight</a>
+          <a href="#what">What We Do</a>
+          <a href="#fundraise">Donate / Support</a>
+          <a href="#quotes-wall">Quotes</a>
+          <a href="#impact">Our Journey</a>
+          <a href="#join">Join Us</a>
+        </nav>
+      </div>
+
+      <div class="col-lg-3">
+        <span class="ft-nav-label">Follow Us</span>
+        <div class="soc-links">
+          <a href="https://www.instagram.com/studentsreformmovement/" target="_blank" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+          <a href="https://l.instagram.com/?u=https%3A%2F%2Fchat.whatsapp.com%2FHLEmEUo7WNYK50p7D0lCCD%3Futm_source%3Digios%26utm_campaign%3Dwa_communities_url_xma%26source_surface%3D25%26utm_medium%3Dsocial%26utm_content%3Dlink_in_bio%26fbclid%3DPAZXh0bgNhZW0CMTEAc3J0YwZhcHBfaWQMMjU2MjgxMDQwNTU4AAGn81-x4OekFuUF6ZRsn7soOopcylWt4iFRIqDEB9qaQb0GRrFCctUrT1FtRyQ_aem_co27WQZ20c7EH2QMCdPyvg&e=AT4a-b3tCg3mnexwMwGQSBlrdb3_RMwoFL-EHpcww5wkETc20cu-TlGmgPxB3fcRbrmN4qFv2tR8njiT5qx4oHLdQlDuM9cJR9rO5xcfXA" target="_blank" aria-label="WhatsApp" style="--hover-clr:#128C7E;"><i class="bi bi-whatsapp"></i></a>
+        </div>
+        <p class="soc-handle">@studentsreformmovement</p>
+      </div>
+
+    </div>
+
+    <div class="ft-copy">
+      © 2026 Students Reform Movement · Pakistan · Built by students, for Pakistan
+    </div>
+  </div>
+</footer>
+
+<!-- Scroll-triggered animations -->
+<script>
+  const animEls = document.querySelectorAll('.fund-animate, .fund-animate-left');
+  // Start hidden — only animate when in view
+  animEls.forEach(el => { el.style.opacity = '0'; el.style.animationPlayState = 'paused'; });
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.animationPlayState = 'running';
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  animEls.forEach(el => observer.observe(el));
+</script>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
